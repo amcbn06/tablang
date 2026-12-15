@@ -88,8 +88,30 @@ statements : statement
            | statements statement
            ;
 
-statement : PRINT '(' expr ')' ';'
+statement : assign_statement
+          | core_statement
           ;
+
+assign_statement : lvalue ASSIGN expr ';'
+                 ;
+
+core_statement : IF '(' expr ')' statement_block
+               | IF '(' expr ')' statement_block ELSE statement_block
+               | FOREACH '(' ID IN ID ')' statement_block
+               | ID '(' ')' ';'
+               | ID '(' args ')' ';'
+               | PRINT '(' expr ')' ';'
+               | SHOW '(' expr ')' ';'
+               | RETURN expr ';'
+               ;
+
+statement_block : '{' '}'
+                | '{' statements '}'
+                ;
+
+args : expr
+     | args ',' expr
+     ;
 
 lvalue : ID
        ;
@@ -100,6 +122,8 @@ expr : LIT_INT
      | LIT_TRUE
      | LIT_FALSE
      | lvalue
+     | ID '(' ')'
+     | ID '(' args ')'
      | '(' expr ')'
      | '-' expr %prec UMINUS
      | NOT expr
