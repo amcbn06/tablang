@@ -6,7 +6,7 @@ tablang: build/tablang.tab.c build/lex.yy.c
 
 build/tablang.tab.c build/tablang.tab.h: src/tablang.y
 	mkdir -p build
-	bison -d -v -o build/tablang.tab.c $<
+	bison -d -v -Wcounterexamples -Werror=conflicts-sr -Werror=conflicts-rr -o build/tablang.tab.c $<
 
 build/lex.yy.c: src/tablang.l build/tablang.tab.h
 	flex -o $@ $<
