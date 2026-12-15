@@ -14,4 +14,7 @@ build/lex.yy.c: src/tablang.l build/tablang.tab.h
 clean:
 	rm -rf build tablang
 
-.PHONY: clean
+.PHONY: clean test
+
+test: tablang
+	tools/run-tests.sh
