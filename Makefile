@@ -19,7 +19,10 @@ check: check-comments test
 check-comments:
 	tools/check-comments.sh
 
-.PHONY: clean test check check-comments
+hooks:
+	ln -sf ../../tools/pre-push .git/hooks/pre-push
+
+.PHONY: clean test check check-comments hooks
 
 test: tablang
 	tools/run-tests.sh
