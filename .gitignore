@@ -1,0 +1,14 @@
+/build/
+/tablang
+/tablang.zip
+tables.txt
+*.o
+*.d
+*.output
+*.tab.c
+*.tab.h
+lex.yy.c
+.vscode/
+.idea/
+*.swp
+*~
