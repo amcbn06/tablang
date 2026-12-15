@@ -35,12 +35,54 @@ extern FILE *yyin;
 
 %%
 
-program : RUN block
+program : globals RUN block
+        | RUN block
         ;
 
-block : '{' '}'
-      | '{' statements '}'
+globals : global
+        | globals global
+        ;
+
+global : var_decl
+       | fn_def
+       ;
+
+prim_type : TYPE_BOOL
+          | TYPE_INT
+          | TYPE_FLOAT
+          | TYPE_STRING
+          ;
+
+type : prim_type
+     | ID
+     | TABLE '<' ID '>'
+     ;
+
+var_decl : LET ID ':' type ';'
+         | LET ID ':' type ASSIGN expr ';'
+         | LET ID ASSIGN expr ';'
+         ;
+
+fn_def : FN ID '(' ')' ARROW type block
+       | FN ID '(' params ')' ARROW type block
+       ;
+
+params : param
+       | params ',' param
+       ;
+
+param : ID ':' type
       ;
+
+block : '{' '}'
+      | '{' var_decls '}'
+      | '{' statements '}'
+      | '{' var_decls statements '}'
+      ;
+
+var_decls : var_decl
+          | var_decls var_decl
+          ;
 
 statements : statement
            | statements statement
