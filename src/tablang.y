@@ -43,9 +43,30 @@ globals : global
         | globals global
         ;
 
-global : var_decl
+global : record_def
+       | var_decl
        | fn_def
        ;
+
+record_def : RECORD ID '{' field_decls '}'
+           ;
+
+field_decls : field_decl
+            | field_decls field_decl
+            ;
+
+field_decl : ID ':' prim_type ';'
+           | ID ':' prim_type ASSIGN field_default ';'
+           ;
+
+field_default : LIT_INT
+              | '-' LIT_INT
+              | LIT_FLOAT
+              | '-' LIT_FLOAT
+              | LIT_STR
+              | LIT_TRUE
+              | LIT_FALSE
+              ;
 
 prim_type : TYPE_BOOL
           | TYPE_INT
@@ -114,7 +135,15 @@ args : expr
      ;
 
 lvalue : ID
+       | ID '.' ID
        ;
+
+field_inits : field_init
+            | field_inits ',' field_init
+            ;
+
+field_init : ID ':' expr
+           ;
 
 expr : LIT_INT
      | LIT_FLOAT
@@ -124,6 +153,9 @@ expr : LIT_INT
      | lvalue
      | ID '(' ')'
      | ID '(' args ')'
+     | ID '{' '}'
+     | ID '{' field_inits '}'
+     | TABLE '<' ID '>' '{' '}'
      | '(' expr ')'
      | '-' expr %prec UMINUS
      | NOT expr

@@ -1,0 +1,6 @@
+record R {
+    a;
+}
+
+run {
+}
