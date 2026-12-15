@@ -14,7 +14,12 @@ build/lex.yy.c: src/tablang.l build/tablang.tab.h
 clean:
 	rm -rf build tablang
 
-.PHONY: clean test
+check: check-comments test
+
+check-comments:
+	tools/check-comments.sh
+
+.PHONY: clean test check check-comments
 
 test: tablang
 	tools/run-tests.sh
