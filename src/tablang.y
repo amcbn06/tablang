@@ -25,10 +25,57 @@ extern FILE *yyin;
 
 %token LEX_ERROR
 
+%left OR
+%left AND
+%nonassoc EQ NE
+%nonassoc '<' LE '>' GE
+%left '+' '-'
+%left '*' '/' '%'
+%precedence UMINUS NOT '#'
+
 %%
 
-program : RUN '{' '}'
+program : RUN block
         ;
+
+block : '{' '}'
+      | '{' statements '}'
+      ;
+
+statements : statement
+           | statements statement
+           ;
+
+statement : PRINT '(' expr ')' ';'
+          ;
+
+lvalue : ID
+       ;
+
+expr : LIT_INT
+     | LIT_FLOAT
+     | LIT_STR
+     | LIT_TRUE
+     | LIT_FALSE
+     | lvalue
+     | '(' expr ')'
+     | '-' expr %prec UMINUS
+     | NOT expr
+     | '#' expr
+     | expr '*' expr
+     | expr '/' expr
+     | expr '%' expr
+     | expr '+' expr
+     | expr '-' expr
+     | expr '<' expr
+     | expr LE expr
+     | expr '>' expr
+     | expr GE expr
+     | expr EQ expr
+     | expr NE expr
+     | expr AND expr
+     | expr OR expr
+     ;
 
 %%
 
