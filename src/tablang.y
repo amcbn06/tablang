@@ -80,8 +80,8 @@ type : prim_type
      ;
 
 var_decl : LET ID ':' type ';'
-         | LET ID ':' type ASSIGN expr ';'
-         | LET ID ASSIGN expr ';'
+         | LET ID ':' type ASSIGN rvalue ';'
+         | LET ID ASSIGN rvalue ';'
          ;
 
 fn_def : FN ID '(' ')' ARROW type block
@@ -111,10 +111,51 @@ statements : statement
 
 statement : assign_statement
           | core_statement
+          | table_statement
           ;
 
-assign_statement : lvalue ASSIGN expr ';'
+assign_statement : lvalue ASSIGN rvalue ';'
                  ;
+
+rvalue : expr
+       | select_query
+       ;
+
+from_head : FROM ID
+          ;
+
+select_query : from_head SELECT id_list where_opt
+             ;
+
+where_opt : %empty
+          | WHERE expr
+          ;
+
+id_list : ID
+        | id_list ',' ID
+        ;
+
+table_statement : INTO ID INSERT insert_items ';'
+                | from_head UPDATE set_items where_opt ';'
+                | from_head DELETE where_opt ';'
+                | select_query ';'
+                ;
+
+insert_items : insert_item
+             | insert_items ',' insert_item
+             ;
+
+insert_item : expr
+            | '{' '}'
+            | '{' field_inits '}'
+            ;
+
+set_items : set_item
+          | set_items ',' set_item
+          ;
+
+set_item : ID '=' expr
+         ;
 
 core_statement : IF '(' expr ')' statement_block
                | IF '(' expr ')' statement_block ELSE statement_block

@@ -1,0 +1,3 @@
+run {
+    into t insert;
+}

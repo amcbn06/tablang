@@ -1,0 +1,3 @@
+run {
+    from select a;
+}
