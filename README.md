@@ -4,6 +4,8 @@ TabLang is a small statically typed language for working with tables of records.
 
 It is a university project for the course Formal Languages, Automata and Compilers (UAIC).
 
+**[Language reference](REFERENCE.md)**: the full specification (lexical rules, types, expressions, statements, table queries, exit codes and the grammar). It describes the complete language, including parts the compiler does not implement yet.
+
 ```
 record Student {
     name: string;
@@ -86,6 +88,7 @@ This runs the test suite and verifies that the source files contain no comments.
 | --- | --- |
 | `src/tablang.l` | Flex lexer |
 | `src/tablang.y` | Bison grammar |
+| `REFERENCE.md` | Language reference |
 | `examples/` | Example programs |
 | `tests/` | Test programs and expected results |
 | `tools/` | Test runner and check scripts |
