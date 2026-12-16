@@ -1,12 +1,13 @@
 # TabLang
 
-TabLang is a small statically typed language for working with tables of records. Tables are a built-in type, and a SQL-like query syntax is part of the language itself. The compiler is written in C++ with Flex and Bison.
+[![CI](https://github.com/amcbn06/tablang/actions/workflows/ci.yml/badge.svg)](https://github.com/amcbn06/tablang/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-It is a university project for the course Formal Languages, Automata and Compilers (UAIC).
+**A small statically typed language where tables are a built-in type and SQL-like queries are part of the syntax.**
 
-**[Language reference](REFERENCE.md)**: the full specification (lexical rules, types, expressions, statements, table queries, exit codes and the grammar). It describes the complete language, including parts the compiler does not implement yet.
+The compiler is written in C++ with Flex and Bison. The grammar is LALR(1) with zero conflicts, and the whole project builds with a single `make`.
 
-```
+```rust
 record Student {
     name: string;
     age: int := 18;
@@ -28,9 +29,23 @@ run {
 }
 ```
 
+## Highlights
+
+- **Tables as values.** `Table<Record>` is a type like `int` or `string`. You can store it in a variable, loop over it with `foreach` and print it with `Show`.
+- **Queries in the syntax.** `insert`, `select`, `update` and `delete` are statements of the language, not strings passed to a library.
+- **Static typing.** `bool`, `int`, `float`, `string`, user-defined records and tables. Types are deduced for `let x := 5;`.
+- **Small and strict.** Mandatory braces, declarations before statements, one `run { ... }` entry point and non-associative comparisons, so `a < b < c` is rejected.
+
 ## Status
 
-Right now `tablang` is a parser. It reads a `.tl` file, checks that it is syntactically valid, and reports the first syntax error. The grammar has no Bison conflicts. Semantic checks (types, scopes) and evaluation are not implemented yet.
+| Stage | State |
+| --- | --- |
+| Lexer and parser | Done |
+| Semantic checks (types, scopes) | Planned |
+| Evaluation of programs | Planned |
+| Table dump to `tables.txt` | Planned |
+
+Right now `tablang` reads a `.tl` file, checks that it is syntactically valid and reports the first syntax error.
 
 ## Building
 
@@ -55,24 +70,10 @@ $ ./tablang examples/reject/chained-comparison.tl
 syntax error at line 9, unexpected '<'
 ```
 
-## The language
+## Documentation
 
-- **Program shape.** Global declarations (records, variables, functions) come first, then a single `run { ... }` block that is the entry point. Inside any block, all `let` declarations come before the statements.
-- **Types.** `bool`, `int`, `float`, `string`, user-defined records, and `Table<Record>`.
-- **Records.** Fields have a primitive type and an optional default: `record Book { title: string; year: int; price: float := 0.0; }`. Values are built with `Book{title: "Dune", year: 1965}`, and fields are read and written with `b.year`.
-- **Variables.** `let x: int;` (default value), `let x := 5;` (type deduced), `let x: int := 5;`. Assignment uses `:=`.
-- **Expressions.** `+ - * / %`, comparisons (`< <= > >= == !=`, non-associative, so `a < b < c` is rejected), the word operators `and`, `or`, `not`, and `#t` for the number of rows in a table.
-- **Control flow.** `if (...) { ... } else { ... }` and `foreach (r in table) { ... }`. Braces are mandatory.
-- **Functions.** `fn name(a: int, b: float) -> float { ... return ...; }`. Functions are global and cannot be nested.
-- **Tables.**
-  - `into t insert row, {field: value}, ...;`
-  - `from t select a, b where cond` produces a table, so assign it to a table variable (`names := from t select name;`) or use it on its own as a statement.
-  - `from t update a = a + 1, b = 0 where cond;`
-  - `from t delete where cond;`
-- **Output.** `Print(expr);` for values and `Show(table);` for a whole table.
-- **Comments.** `// line` and `/* block */`.
-
-More programs are in [`examples/`](examples). The ones in `examples/reject/` are deliberately invalid.
+- **[Language reference](REFERENCE.md)**: lexical rules, types, expressions, statements, table queries, exit codes and the full grammar. It describes the complete language, including parts the compiler does not implement yet.
+- **[`examples/`](examples)**: six programs that walk through the language, from declarations to queries. The ones in `examples/reject/` are deliberately invalid.
 
 ## Tests
 
