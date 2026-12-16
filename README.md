@@ -1,9 +1,13 @@
-# TabLang
+<p align="center">
+  <img alt="TabLang" src="assets/logo.png" width="300">
+</p>
 
-[![CI](https://github.com/amcbn06/tablang/actions/workflows/ci.yml/badge.svg)](https://github.com/amcbn06/tablang/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/amcbn06/tablang/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/amcbn06/tablang/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+</p>
 
-**A small statically typed language where tables are a built-in type and SQL-like queries are part of the syntax.**
+<p align="center"><b>A small statically typed language where tables are a built-in type and SQL-like queries are part of the syntax.</b></p>
 
 The compiler is written in C++ with Flex and Bison. The grammar is LALR(1) with zero conflicts, and the whole project builds with a single `make`.
 
