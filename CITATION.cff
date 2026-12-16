@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "TabLang"
+abstract: "A small statically typed language for tables of records with a built-in SQL-like query syntax, implemented in C++ with Flex and Bison."
+authors:
+  - family-names: "Ciobanu"
+    given-names: "Andrei Mihai"
+    alias: "amcbn06"
+  - family-names: "Tanase"
+    given-names: "Cristian"
+repository-code: "https://github.com/amcbn06/tablang"
+license: MIT
+keywords:
+  - compiler
+  - flex
+  - bison
+  - formal languages
+  - tables
+date-released: 2026-12-16
